@@ -72,6 +72,12 @@ Set `EFS_MOUNT_POINT` in your personal Ona secrets, using a directory such as
 `/efs-home`. Ona runs the executable `post-start-install.sh` after startup;
 this repository delegates that hook to `work/efs-post-start-install.sh`.
 
+For Claude Code, store a `claude setup-token` token as the Ona user secret
+`CLAUDE_CODE_OAUTH_TOKEN` (env var). `work/claude-cde-state.sh` runs at install
+and post-start and pre-answers the first-run prompts in `~/.claude.json`:
+onboarding, theme, folder trust for `/workspaces/*`, and approval of each
+checkout's `.mcp.json` servers.
+
 The current EFS allowlist contains only `~/.zsh_history`. The hook migrates an
 existing local history file when EFS is empty, preserves a local copy when EFS
 already has history, and is safe to run repeatedly. It intentionally does not
