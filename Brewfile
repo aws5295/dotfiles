@@ -39,6 +39,7 @@ brew "shellcheck"    # lint shell scripts
 
 # ── Misc utilities ────────────────────────────────────────────────────────────
 brew "bat"                   # cat with syntax highlighting
+brew "btop"                  # system monitor (CPU, memory, disk, network)
 brew "curl"
 brew "d2"                    # text-to-diagram
 brew "difftastic"            # syntax-aware diff

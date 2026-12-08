@@ -195,7 +195,17 @@ fi
 # Packages that are on macOS via Homebrew (Brewfile) but need apt on Linux CDEs.
 if [[ "$(uname)" == "Linux" ]] && command -v apt-get &>/dev/null; then
   info "installing Linux packages..."
-  sudo apt-get install -y -q mosh
+  sudo apt-get install -y -q mosh btop
+fi
+
+# ── btop theme ────────────────────────────────────────────────────────────────
+# btop rewrites btop.conf on exit, so set the theme in place instead of symlinking.
+btop_conf="$HOME/.config/btop/btop.conf"
+mkdir -p "$(dirname "$btop_conf")"
+if [[ -f "$btop_conf" ]] && grep -q '^color_theme' "$btop_conf"; then
+  sed -i.bak 's/^color_theme = .*/color_theme = "dracula"/' "$btop_conf" && rm -f "$btop_conf.bak"
+else
+  echo 'color_theme = "dracula"' >> "$btop_conf"
 fi
 
 # ── Starship (Linux only) ─────────────────────────────────────────────────────
